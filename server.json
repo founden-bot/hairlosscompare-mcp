@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.hairlosscompare/hair-loss-prices",
+  "title": "HairLossCompare: US hair loss treatment prices",
+  "description": "US cash prices for finasteride, oral and topical minoxidil, dutasteride, spironolactone, hair-loss blood tests, FDA-cleared laser caps, HSA/FSA rules, promo codes, and hair transplant clinics, dated with source URLs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://hairlosscompare.com/data",
+  "repository": {
+    "url": "https://github.com/founden-bot/hairlosscompare-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hairlosscompare.com/api/mcp"
+    }
+  ]
+}
