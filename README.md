@@ -1,40 +1,15 @@
-# HairLossCompare MCP Server
+# HairLossCompare MCP Server (v1.8.0)
 
-Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and open JSON API for US hair-loss treatment cash prices, maintained by [HairLossCompare.com](https://hairlosscompare.com).
+Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and open JSON API for verified 2027 US and UK hair-loss treatment cash prices, maintained by [HairLossCompare.com](https://hairlosscompare.com).
 
 - **Remote MCP Endpoint:** `https://hairlosscompare.com/api/mcp` (Streamable HTTP, no API key or authentication required)
-- **Official MCP Registry ID:** `com.hairlosscompare/hair-loss-prices`
+- **Official MCP Registry ID:** `com.hairlosscompare/hair-loss-prices` (`v1.8.0`)
+- **SEP-1649 Server Card:** `https://hairlosscompare.com/.well-known/mcp/server-card.json`
 - **OpenAPI 3.1 Spec:** `https://hairlosscompare.com/openapi.json`
-- **AI Discovery Card:** `https://hairlosscompare.com/.well-known/mcp/server-card.json`
-- **Documentation & Data:** `https://hairlosscompare.com/data`
-- **CC BY 4.0 Open Dataset:** [GitHub (`founden-bot/hair-loss-prices`)](https://github.com/founden-bot/hair-loss-prices) | [Hugging Face](https://huggingface.co/datasets/hairlosscompare/hair-loss-prices)
+- **AI Discovery Index:** `https://hairlosscompare.com/llms.txt` and `https://hairlosscompare.com/llms-full.txt`
+- **Open CC BY 4.0 Data:** `https://hairlosscompare.com/data` (CSV and JSON)
 
-## What It Covers
-
-Every price is read directly from each clinic's, lab's, or device maker's own public page and returned with the original price wording, check date, plan length, membership or visit fees, and source URL:
-
-- **Prescription hair-loss telehealth:** Finasteride (oral and topical), minoxidil (oral tablets and topical foam/solution), dutasteride, spironolactone, and combination sprays/chews across US online clinics (Hims, Hers, Keeps, Ro, Strut Health, Maximus, Happy Head, Locklab, Musely, RedBox Rx, Winona, Alloy, Rex MD, Cost Plus Drugs, and more).
-- **Hair-loss blood tests:** Published cash prices, biomarkers (ferritin, iron, thyroid TSH/free T4/TPO, vitamin D, zinc, testosterone, DHEA-S), and HSA/FSA acceptance from US lab providers (Everlywell, QuestHealth, Labcorp OnDemand, Walk-In Lab, Ulta Lab Tests, Own Your Labs).
-- **FDA-cleared laser caps & promo codes:** Current published deals and coupon codes for HairMax, iRESTORE, Capillus, Kiierr, and Theradome, plus clinic first-order discounts and verified HSA/FSA eligibility rules.
-- **Hair transplant clinics:** Published per-graft and package cash pricing for US, UK, and Turkey FUE, FUT, and DHI clinics.
-
-## MCP Tools (9 Read-Only Tools)
-
-| Tool | Purpose |
-|---|---|
-| `find_hair_loss_prices` | Lowest current US cash prices for any hair-loss medicine, form, or brand, ranked per 30 days. |
-| `find_provider_hair_loss_prices` | All current hair-loss prices and plan terms for one online clinic (e.g., Hims, Keeps, Ro, Strut Health, Winona). |
-| `list_hair_loss_medications` | Full catalog of hair-loss medications tracked with current offer counts and page links. |
-| `compare_hair_loss_providers` | Side-by-side price comparison between two US online hair-loss clinics (e.g., Hims vs Keeps, Hers vs Winona). |
-| `find_hair_loss_plan_costs` | First charge, renewal/refill rates, and 12-month total cost across plan lengths. |
-| `find_hair_transplant_prices` | Published FUE, FUT, and DHI hair transplant clinic prices across the US, UK, and Turkey. |
-| `find_hair_loss_blood_tests` | Cash prices, biomarkers, and sample types for hair-loss lab panels. |
-| `find_hair_loss_deals` | Current verified promo codes, seasonal sales, and first-order discounts for clinics and laser caps. |
-| `find_hsa_fsa_hair_loss` | Published HSA and FSA acceptance rules for clinics, blood tests, and FDA-cleared laser devices. |
-
-## Connect From Any MCP Client
-
-### Claude Desktop / Cursor / Windsurf / VS Code
+## Quick Connect (Claude Desktop, Cursor, ChatGPT, Windsurf)
 
 ```json
 {
@@ -46,15 +21,34 @@ Every price is read directly from each clinic's, lab's, or device maker's own pu
 }
 ```
 
-### Quick Test With `curl`
+## Available Read-Only Tools (11)
 
-```bash
-curl -s -X POST https://hairlosscompare.com/api/mcp \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
-```
+| Tool | Description |
+|------|-------------|
+| `find_hair_loss_prices` | Lowest current US self-pay prices by medication (`finasteride`, `minoxidil`, `oral minoxidil`, `topical finasteride`, `dutasteride`, `spironolactone`, `finasteride and minoxidil`) or brand (`Propecia`, `Rogaine`) with quoted terms and check dates. |
+| `find_provider_hair_loss_prices` | All published hair-loss prices for one US telehealth clinic (e.g., Ro, HealthRX, Hims, Keeps, Happy Head, Dermful, Strut Health, Maximus, Eden). |
+| `compare_hair_loss_providers` | Side-by-side cash price comparison of two clinics on identical medication and formulation (e.g., `Hims` vs `Ro`, `Dermful` vs `Hers`). |
+| `find_hair_loss_plan_costs` | First order charge, refill cost, renewal cadence, and 12-month total per plan. |
+| `find_hair_loss_devices` | 31 at-home laser caps, helmets, headbands, and combs across 9 makers (Kiierr, iRESTORE, Capillus, HairMax, Theradome, illumiflow, Folliq) with FDA 510(k) clearance records, diode counts, and guarantees. |
+| `find_hair_loss_blood_tests` | Diagnostic hair-loss blood panels (ferritin, iron, thyroid TSH/Free T4/Free T3/TPO, vitamin D, zinc, standalone DHT LC/MS/MS, and hormone panels) with FSA/HSA eligibility. |
+| `find_hsa_fsa_hair_loss` | Verbatim HSA/FSA acceptance policies across US hair-loss clinics, blood labs, laser caps, and OTC treatments plus 2027 IRS contribution limits. |
+| `find_hair_loss_deals` | Verified current first-order offers and promo codes quoted directly from each clinic and device maker's own page. |
+| `find_hair_transplant_prices` | Published US, UK, and Turkey FUE/FUT/DHI transplant clinic packages and per-graft pricing normalized to the ISHRS 2,347-graft first-session average. |
+| `find_uk_hair_loss_prices` | GPhC-registered UK online hair-loss clinic prices in GBP, UK home finger-prick blood panels, and UK-shipping FDA-cleared laser caps. |
+| `list_hair_loss_medications` | Canonical medication catalog with FDA approval status, dosage forms, and DailyMed label citations. |
 
-## License
+## REST API Endpoints (No Key Required)
 
-Metadata and documentation in this repository are released under CC BY 4.0. Underlying price data is published for informational comparison only and is not medical advice.
+- `GET https://hairlosscompare.com/api/v1/prices?medication=finasteride`
+- `GET https://hairlosscompare.com/api/v1/sellers?seller=Ro`
+- `GET https://hairlosscompare.com/api/v1/compare?a=Hims&b=Ro`
+- `GET https://hairlosscompare.com/api/v1/plan-costs?medication=oral%20minoxidil`
+- `GET https://hairlosscompare.com/api/v1/devices`
+- `GET https://hairlosscompare.com/api/v1/blood-tests`
+- `GET https://hairlosscompare.com/api/v1/hsa-fsa`
+- `GET https://hairlosscompare.com/api/v1/deals`
+- `GET https://hairlosscompare.com/api/v1/medications`
+
+## License and Attribution
+
+All published datasets and API responses are released under **CC BY 4.0** by [HairLossCompare.com](https://hairlosscompare.com). Every price is quoted from the provider's own page with its source URL and verification date. Informational only, not medical advice.
