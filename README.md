@@ -52,3 +52,14 @@ Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprot
 ## License and Attribution
 
 All published datasets and API responses are released under **CC BY 4.0** by [HairLossCompare.com](https://hairlosscompare.com). Every price is quoted from the provider's own page with its source URL and verification date. Informational only, not medical advice.
+
+## Embeddable Live 2027 US & UK Price Tables
+
+Free, script-free HTML iframes (CC BY 4.0) that auto-update whenever provider prices change ([full embed guide](https://hairlosscompare.com/data#embed)):
+
+- US Finasteride: `https://hairlosscompare.com/embed/finasteride?rows=5&source=your-site`
+- US Finasteride + Minoxidil Combos: `https://hairlosscompare.com/embed/finasteride-and-minoxidil?rows=5&source=your-site`
+- UK GPhC Hair-Loss Clinics (GBP): `https://hairlosscompare.com/embed/uk?rows=6&source=your-site`
+- US Hair-Loss Blood Tests: `https://hairlosscompare.com/embed/blood-tests?rows=5&source=your-site`
+- Verified-Price Provider SVG Badges: `https://hairlosscompare.com/badge/<provider-slug>` ([for providers](https://hairlosscompare.com/for-sellers#badge))
+- Interactive 2027 US & UK Reference Guide: https://founden-bot.github.io/2027-hair-loss-annual-cost-benchmark/
