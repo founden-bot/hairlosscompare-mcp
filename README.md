@@ -26,7 +26,7 @@ Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprot
 | Tool | Description |
 |------|-------------|
 | `find_hair_loss_prices` | Lowest current US self-pay prices by medication (`finasteride`, `minoxidil`, `oral minoxidil`, `topical finasteride`, `dutasteride`, `spironolactone`, `finasteride and minoxidil`) or brand (`Propecia`, `Rogaine`) with quoted terms and check dates. |
-| `find_provider_hair_loss_prices` | All published hair-loss prices for one US telehealth clinic (e.g., Ro, HealthRX, Hims, Keeps, Happy Head, Dermful, Strut Health, Maximus, Eden). |
+| `find_provider_hair_loss_prices` | All published hair-loss prices for one US telehealth clinic (e.g., HealthRX, Reboost, Hims, Ro, Telezen MD, Dermful, Happy Head, Vital Step, Keeps, Strut Health, Maximus, Eden). |
 | `compare_hair_loss_providers` | Side-by-side cash price comparison of two clinics on identical medication and formulation (e.g., `Hims` vs `Ro`, `Dermful` vs `Hers`). |
 | `find_hair_loss_plan_costs` | First order charge, refill cost, renewal cadence, and 12-month total per plan. |
 | `find_hair_loss_devices` | 31 at-home laser caps, helmets, headbands, and combs across 9 makers (Kiierr, iRESTORE, Capillus, HairMax, Theradome, illumiflow, Folliq) with FDA 510(k) clearance records, diode counts, and guarantees. |
@@ -34,7 +34,7 @@ Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprot
 | `find_hsa_fsa_hair_loss` | Verbatim HSA/FSA acceptance policies across US hair-loss clinics, blood labs, laser caps, and OTC treatments plus 2027 IRS contribution limits. |
 | `find_hair_loss_deals` | Verified current first-order offers and promo codes quoted directly from each clinic and device maker's own page. |
 | `find_hair_transplant_prices` | Published US, UK, and Turkey FUE/FUT/DHI transplant clinic packages and per-graft pricing normalized to the ISHRS 2,347-graft first-session average. |
-| `find_uk_hair_loss_prices` | GPhC-registered UK online hair-loss clinic prices in GBP, UK home finger-prick blood panels, and UK-shipping FDA-cleared laser caps. |
+| `find_uk_hair_loss_prices` | GPhC-registered UK online hair-loss clinic prices in GBP (including Click Pharmacy UK, Manual, Sons, Treated, Chemist4U, Oxford Online Pharmacy, and London Health Company blood panels), UK home finger-prick blood panels, and UK-shipping FDA-cleared laser caps. |
 | `list_hair_loss_medications` | Canonical medication catalog with FDA approval status, dosage forms, and DailyMed label citations. |
 
 ## REST API Endpoints (No Key Required)
