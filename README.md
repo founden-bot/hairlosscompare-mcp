@@ -21,14 +21,17 @@ Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprot
 }
 ```
 
-## Available Read-Only Tools (12)
+## Available Read-Only Tools (15)
 
 | Tool | Description |
 |------|-------------|
+| `calculate_hair_loss_treatment_cost` | First-day payment, refill price, 3-month total, 12-month total (360 days for 25-day bottles), and payment count across every US clinic for men's (`finasteride`, `oral-minoxidil`, `scalp`, `one-pill`, `dutasteride`) and women's (`women-oral-minoxidil`, `women-spironolactone`, `women-both`, `women-scalp`) treatments. |
 | `find_hair_loss_prices` | Lowest current US self-pay prices by medication (`finasteride`, `minoxidil`, `oral minoxidil`, `topical finasteride`, `dutasteride`, `spironolactone`, `finasteride and minoxidil`) or brand (`Propecia`, `Rogaine`) with quoted terms and check dates. |
 | `find_provider_hair_loss_prices` | All published hair-loss prices for one US telehealth clinic (e.g., HealthRX, Reboost, Hims, Ro, Telezen MD, Happy Head, Vital Step, Keeps, Strut Health, Maximus, Eden). |
 | `compare_hair_loss_providers` | Side-by-side cash price comparison of two clinics on identical medication and formulation (e.g., `Hims` vs `Ro`, `Keeps` vs `Locklab`). |
 | `find_hair_loss_plan_costs` | First order charge, refill cost, renewal cadence, and 12-month total per plan. |
+| `compare_mens_2027_annual_costs` | Year 1 intro vs Year 2+ ongoing 12-month renewal switching math for US men across oral minoxidil, topical finasteride + minoxidil, dutasteride, and generic finasteride vs local pharmacy + doctor visits. |
+| `find_womens_hair_shedding_options` | Dermatologist-backed options and FDA/AAD safety rules for US women with postpartum, perimenopause, or GLP-1 weight-loss shedding (ferritin/thyroid blood panels, women's telehealth clinics, clinician visits, and FDA-cleared laser caps). |
 | `find_hair_loss_and_ed_pills` | Dual daily prescription pills combining tadalafil with a hair medicine (Hims Sex Rx + Hair Health, Rugiet Grower, Happy Head SuperCapsule + ED Performance): ingredients, first charge, 12-month total, and safety citations. |
 | `find_hair_loss_devices` | 43 at-home laser caps, helmets, headbands, combs, and microneedling tools (Kiierr, iRESTORE, Capillus, HairMax, Theradome, illumiflow, Folliq, Blueprint, Luxuel) with FDA 510(k) clearance records, diode counts, guarantees, and verified reader codes (`HAIRLOSSCOMPARE25`, `HAIRLOSSCOMPARE10`). |
 | `find_hair_loss_blood_tests` | Diagnostic hair-loss blood panels (ferritin, iron, thyroid TSH/Free T4/Free T3/TPO, vitamin D, zinc, standalone DHT LC/MS/MS, and hormone panels) with FSA/HSA eligibility and verified reader codes (`HLC20`, `HAIRLOSS15`). |
@@ -40,10 +43,13 @@ Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprot
 
 ## REST API Endpoints (No Key Required)
 
+- `GET https://hairlosscompare.com/api/v1/treatment-cost?treatment=finasteride` (or `?who=women&sort_by=12_months`)
 - `GET https://hairlosscompare.com/api/v1/prices?medication=finasteride`
 - `GET https://hairlosscompare.com/api/v1/sellers?seller=Ro`
 - `GET https://hairlosscompare.com/api/v1/compare?a=Hims&b=Ro`
 - `GET https://hairlosscompare.com/api/v1/plan-costs?medication=oral%20minoxidil`
+- `GET https://hairlosscompare.com/api/v1/mens-2027-annual-costs?regimen=all`
+- `GET https://hairlosscompare.com/api/v1/womens-shedding?trigger=all`
 - `GET https://hairlosscompare.com/api/v1/hair-ed-pills`
 - `GET https://hairlosscompare.com/api/v1/devices`
 - `GET https://hairlosscompare.com/api/v1/blood-tests`
@@ -66,16 +72,11 @@ Free, script-free HTML iframes (CC BY 4.0) that auto-update whenever provider pr
 - Verified-Price Provider SVG Badges: `https://hairlosscompare.com/badge/<provider-slug>` ([for providers](https://hairlosscompare.com/for-sellers#badge))
 - Interactive 2027 US & UK Reference Guide: https://founden-bot.github.io/2027-hair-loss-annual-cost-benchmark/
 
-## Live 2027 US & UK Buyer Comparison Hubs (Updated Dec 24, 2026)
+## Live 2027 US & UK Buyer Comparison Hubs (Updated Dec 26, 2026)
 
+- **Interactive 12-Month Cost Calculator & Switch Guides:** [Hair Loss Treatment Cost Calculator (Men & Women)](https://hairlosscompare.com/hair-loss-treatment-cost-calculator) · [2027 Men's 12-Month Renewal Costs](https://hairlosscompare.com/mens-2027-hair-loss-cost) · [Switching From Finasteride to Dutasteride](https://hairlosscompare.com/switching-from-finasteride-to-dutasteride) · [Ro Finasteride Review](https://hairlosscompare.com/ro-finasteride-review) · [Ro Oral Minoxidil Review](https://hairlosscompare.com/ro-oral-minoxidil-review) · [Ro Hair Loss Products](https://hairlosscompare.com/ro-hair-loss-products)
+- **Women's Hair Shedding & Thinning:** [Women's Hair Shedding Guide (Postpartum, Perimenopause & GLP-1)](https://hairlosscompare.com/womens-hair-shedding) · [Every Women's Hair-Loss Price](https://hairlosscompare.com/prices/for-women) · [Spironolactone vs Minoxidil for Women](https://hairlosscompare.com/spironolactone-vs-minoxidil-for-women) · [Women's Blood Tests](https://hairlosscompare.com/blood-tests/women)
 - **Laser Caps & FDA 510(k) Clearances:** [All 43 Laser Devices](https://hairlosscompare.com/devices) · [Do Laser Caps Work?](https://hairlosscompare.com/do-laser-caps-work) · [FDA-Cleared Laser Caps](https://hairlosscompare.com/fda-cleared-laser-caps) · [Laser Cap FSA/HSA Eligibility](https://hairlosscompare.com/laser-cap-fsa-hsa-eligible) · [Best Laser Cap for Hair Loss](https://hairlosscompare.com/best-laser-cap-for-hair-loss) · [Laser Cap vs Red Light Panel](https://hairlosscompare.com/laser-cap-vs-red-light-panel) · [Kiierr Promo Codes](https://hairlosscompare.com/devices/kiierr/promo-code) · [iRESTORE Promo Codes](https://hairlosscompare.com/devices/irestore/promo-code)
 - **Dual Hair Loss & ED Daily Pills:** [Hair Loss and ED in One Pill](https://hairlosscompare.com/hair-loss-and-ed-pill)
 - **Blood Tests & Diagnostics:** [All Hair-Loss Blood Tests](https://hairlosscompare.com/blood-tests) · [Ferritin & Iron](https://hairlosscompare.com/blood-tests/ferritin-iron) · [Ferritin Level for Hair Growth](https://hairlosscompare.com/ferritin-level-for-hair-growth) · [Thyroid Panels](https://hairlosscompare.com/blood-tests/thyroid) · [DHT & Hormones](https://hairlosscompare.com/blood-tests/dht-hormone) · [Blood Test Promo Codes](https://hairlosscompare.com/blood-test-promo-codes)
-- **Prescriptions, OTC & Women's Options:** [Online Finasteride Prescription](https://hairlosscompare.com/online-prescription/finasteride) · [Finasteride + Minoxidil Combos](https://hairlosscompare.com/prices/finasteride-and-minoxidil) · [Spironolactone vs Minoxidil for Women](https://hairlosscompare.com/spironolactone-vs-minoxidil-for-women) · [Oral Minoxidil vs Topical Finasteride](https://hairlosscompare.com/oral-minoxidil-vs-topical-finasteride) · [OTC Minoxidil](https://hairlosscompare.com/over-the-counter/minoxidil) · [UK Hair-Loss Clinics (GBP)](https://hairlosscompare.com/uk)
-
-## Women's Hair Shedding Tool (Postpartum, Perimenopause & GLP-1 Weight Loss)
-
-- **MCP tool:** `find_womens_hair_shedding_options` (optional `trigger`: `all`, `postpartum`, `perimenopause`, `glp-1`)
-- **Web API:** `GET https://hairlosscompare.com/api/v1/womens-shedding?trigger=all`
-- **Decision guide:** [hairlosscompare.com/womens-hair-shedding](https://hairlosscompare.com/womens-hair-shedding)
-- Returns FDA-label & AAD safety rules (including breastfeeding/pregnancy contraindications), US ferritin/thyroid/hormone cash blood panels (starting at $22.95 with 20% off code `HLC20`), US women's telehealth clinics (oral minoxidil & spironolactone), online clinician visits, and FDA 510(k)-cleared at-home laser caps for women.
+- **Prescriptions, OTC & UK Clinics:** [Online Finasteride Prescription](https://hairlosscompare.com/online-prescription/finasteride) · [Finasteride + Minoxidil Combos](https://hairlosscompare.com/prices/finasteride-and-minoxidil) · [Oral Minoxidil vs Topical Finasteride](https://hairlosscompare.com/oral-minoxidil-vs-topical-finasteride) · [OTC Minoxidil](https://hairlosscompare.com/over-the-counter/minoxidil) · [UK Hair-Loss Clinics (GBP)](https://hairlosscompare.com/uk)
