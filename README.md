@@ -72,3 +72,10 @@ Free, script-free HTML iframes (CC BY 4.0) that auto-update whenever provider pr
 - **Dual Hair Loss & ED Daily Pills:** [Hair Loss and ED in One Pill](https://hairlosscompare.com/hair-loss-and-ed-pill)
 - **Blood Tests & Diagnostics:** [All Hair-Loss Blood Tests](https://hairlosscompare.com/blood-tests) · [Ferritin & Iron](https://hairlosscompare.com/blood-tests/ferritin-iron) · [Ferritin Level for Hair Growth](https://hairlosscompare.com/ferritin-level-for-hair-growth) · [Thyroid Panels](https://hairlosscompare.com/blood-tests/thyroid) · [DHT & Hormones](https://hairlosscompare.com/blood-tests/dht-hormone) · [Blood Test Promo Codes](https://hairlosscompare.com/blood-test-promo-codes)
 - **Prescriptions, OTC & Women's Options:** [Online Finasteride Prescription](https://hairlosscompare.com/online-prescription/finasteride) · [Finasteride + Minoxidil Combos](https://hairlosscompare.com/prices/finasteride-and-minoxidil) · [Spironolactone vs Minoxidil for Women](https://hairlosscompare.com/spironolactone-vs-minoxidil-for-women) · [Oral Minoxidil vs Topical Finasteride](https://hairlosscompare.com/oral-minoxidil-vs-topical-finasteride) · [OTC Minoxidil](https://hairlosscompare.com/over-the-counter/minoxidil) · [UK Hair-Loss Clinics (GBP)](https://hairlosscompare.com/uk)
+
+## Women's Hair Shedding Tool (Postpartum, Perimenopause & GLP-1 Weight Loss)
+
+- **MCP tool:** `find_womens_hair_shedding_options` (optional `trigger`: `all`, `postpartum`, `perimenopause`, `glp-1`)
+- **Web API:** `GET https://hairlosscompare.com/api/v1/womens-shedding?trigger=all`
+- **Decision guide:** [hairlosscompare.com/womens-hair-shedding](https://hairlosscompare.com/womens-hair-shedding)
+- Returns FDA-label & AAD safety rules (including breastfeeding/pregnancy contraindications), US ferritin/thyroid/hormone cash blood panels (starting at $22.95 with 20% off code `HLC20`), US women's telehealth clinics (oral minoxidil & spironolactone), online clinician visits, and FDA 510(k)-cleared at-home laser caps for women.
