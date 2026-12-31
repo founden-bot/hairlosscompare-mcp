@@ -1,9 +1,9 @@
-# HairLossCompare MCP Server (v1.9.0)
+# HairLossCompare MCP Server (v1.12.0)
 
 Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and open JSON API for verified 2027 US and UK hair-loss treatment cash prices, maintained by [HairLossCompare.com](https://hairlosscompare.com).
 
 - **Remote MCP Endpoint:** `https://hairlosscompare.com/api/mcp` (Streamable HTTP, no API key or authentication required)
-- **Official MCP Registry ID:** `com.hairlosscompare/hair-loss-prices` (`v1.9.0`)
+- **Official MCP Registry ID:** `com.hairlosscompare/hair-loss-prices` (`v1.12.0`)
 - **SEP-1649 Server Card:** `https://hairlosscompare.com/.well-known/mcp/server-card.json`
 - **OpenAPI 3.1 Spec:** `https://hairlosscompare.com/openapi.json`
 - **AI Discovery Index:** `https://hairlosscompare.com/llms.txt` and `https://hairlosscompare.com/llms-full.txt`
@@ -21,10 +21,44 @@ Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprot
 }
 ```
 
-## Available Read-Only Tools (15)
+## Compare two devices or two subscriptions
+
+[Use the price comparison skill](skills/compare-hair-loss-costs/SKILL.md) with an assistant that supports Agent Skills. It lists exact device IDs and quarterly product names. It can also use the public API when MCP is unavailable.
+
+```sh
+gemini skills install https://github.com/founden-bot/hairlosscompare-mcp.git --path skills/compare-hair-loss-costs --scope workspace
+```
+
+For a smaller set of eight tools, connect to `https://hairlosscompare.com/api/mcp/` followed by `claude`, `perplexity`, `gemini`, `grok` or `cursor`. These connectors use the short names below.
+
+- **“HairMax Ultima 12 or Actonis 18? What do I pay for the extra lasers, and is the weekly time different?”** Pass `{"models":"hairmax-ultima-12,hairmax-actonis-18"}` to `find_hair_loss_devices` (short name `find_laser_devices`). Use the returned model IDs to label each price. Cite `comparison.guide_page` for payment policies when present, and `comparison.page` for stores.
+- **“Ro or Happy Head for oral minoxidil? Which costs less after the first refill?”** Pass `{"provider_a":"Ro","provider_b":"Happy Head"}` to `compare_hair_loss_providers` (short name `compare_providers`). Look under `quarterly_comparisons` for the medicine and billing term. If absent, compare `find_plan_costs` for each seller on the short connector. An estimate stays an estimate, and a missing charge stays unknown.
+
+### Live examples
+
+- [HairMax Ultima 12 vs Actonis 18](https://hairlosscompare.com/api/v1/devices?models=hairmax-ultima-12,hairmax-actonis-18&source=github-mcp)
+- [HairMax Ultima 12 vs LaserBand 41](https://hairlosscompare.com/api/v1/devices?models=hairmax-ultima-12,hairmax-laserband-41&source=github-mcp)
+- [HairMax LaserBand 82 vs Theradome PRO LH80](https://hairlosscompare.com/api/v1/devices?models=hairmax-laserband-82,theradome-pro-lh80&source=github-mcp)
+- [HairMax Lumina 272 vs iRESTORE Elite](https://hairlosscompare.com/api/v1/devices?models=hairmax-lumina-272,irestore-elite&source=github-mcp)
+- [Kiierr 272 Premier vs illumiflow 272 Pro](https://hairlosscompare.com/api/v1/devices?models=kiierr-272-premier,illumiflow-272&source=github-mcp)
+- [Kiierr 312 DualWave vs illumiflow 312 DualWave](https://hairlosscompare.com/api/v1/devices?models=kiierr-312-dualwave,illumiflow-312-dualwave&source=github-mcp)
+- [Kiierr 272 Premier vs iRESTORE Professional](https://hairlosscompare.com/api/v1/devices?models=kiierr-272-premier,irestore-professional&source=github-mcp)
+- [iRESTORE Professional vs CurrentBody Helmet](https://hairlosscompare.com/api/v1/devices?models=irestore-professional,currentbody-led-hair-growth-helmet&source=github-mcp)
+- [iRESTORE Professional vs Theradome EVO LH40](https://hairlosscompare.com/api/v1/devices?models=irestore-professional,theradome-evo-lh40&source=github-mcp)
+- [Capillus PRO vs iRESTORE Professional](https://hairlosscompare.com/api/v1/devices?models=capillus-pro,irestore-professional&source=github-mcp)
+- [illumiflow 272 Pro vs iRESTORE Elite](https://hairlosscompare.com/api/v1/devices?models=illumiflow-272,irestore-elite&source=github-mcp)
+- [Blueprint 302 Laser Cap vs iRESTORE Elite](https://hairlosscompare.com/api/v1/devices?models=blueprint-302-laser-cap,irestore-elite&source=github-mcp)
+- [iRESTORE Elite vs HigherDOSE Red Light Hat](https://hairlosscompare.com/api/v1/devices?models=irestore-elite,higherdose-red-light-hat&source=github-mcp)
+
+Look up quarterly subscriptions by clinic and check the first charge, refill price and excluded fees.
+
+[Hims](https://hairlosscompare.com/api/v1/plan-costs?seller=Hims&limit=25&source=github-mcp) · [Ro](https://hairlosscompare.com/api/v1/plan-costs?seller=Ro&limit=25&source=github-mcp) · [Keeps](https://hairlosscompare.com/api/v1/plan-costs?seller=Keeps&limit=25&source=github-mcp) · [Happy Head](https://hairlosscompare.com/api/v1/plan-costs?seller=Happy%20Head&limit=25&source=github-mcp) · [Wisp](https://hairlosscompare.com/api/v1/plan-costs?seller=Wisp&limit=25&source=github-mcp)
+
+## Available Read-Only Tools (16)
 
 | Tool | Description |
 |------|-------------|
+| `compare_oral_vs_topical_2027` | Compare first-year and renewal costs by treatment form, including published shipping and visit charges. |
 | `calculate_hair_loss_treatment_cost` | First-day payment, refill price, 3-month total, 12-month total (360 days for 25-day bottles), and payment count across every US clinic for men's (`finasteride`, `oral-minoxidil`, `scalp`, `one-pill`, `dutasteride`) and women's (`women-oral-minoxidil`, `women-spironolactone`, `women-both`, `women-scalp`) treatments. |
 | `find_hair_loss_prices` | Lowest current US self-pay prices by medication (`finasteride`, `minoxidil`, `oral minoxidil`, `topical finasteride`, `dutasteride`, `spironolactone`, `finasteride and minoxidil`) or brand (`Propecia`, `Rogaine`) with quoted terms and check dates. |
 | `find_provider_hair_loss_prices` | All published hair-loss prices for one US telehealth clinic (e.g., HealthRX, Reboost, Hims, Ro, Telezen MD, Happy Head, Vital Step, Keeps, Strut Health, Maximus, Eden). |
@@ -33,7 +67,7 @@ Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprot
 | `compare_mens_2027_annual_costs` | Year 1 intro vs Year 2+ ongoing 12-month renewal switching math for US men across oral minoxidil, topical finasteride + minoxidil, dutasteride, and generic finasteride vs local pharmacy + doctor visits. |
 | `find_womens_hair_shedding_options` | Dermatologist-backed options and FDA/AAD safety rules for US women with postpartum, perimenopause, or GLP-1 weight-loss shedding (ferritin/thyroid blood panels, women's telehealth clinics, clinician visits, and FDA-cleared laser caps). |
 | `find_hair_loss_and_ed_pills` | Dual daily prescription pills combining tadalafil with a hair medicine (Hims Sex Rx + Hair Health, Rugiet Grower, Happy Head SuperCapsule + ED Performance): ingredients, first charge, 12-month total, and safety citations. |
-| `find_hair_loss_devices` | 43 at-home laser caps, helmets, headbands, combs, and microneedling tools (Kiierr, iRESTORE, Capillus, HairMax, Theradome, illumiflow, Folliq, Blueprint, Luxuel) with FDA 510(k) clearance records, diode counts, guarantees, and verified reader codes (`HAIRLOSSCOMPARE25`, `HAIRLOSSCOMPARE10`). |
+| `find_hair_loss_devices` | At-home laser caps, helmets, headbands, combs, and microneedling tools (Kiierr, iRESTORE, Capillus, HairMax, Theradome, illumiflow, Folliq, Blueprint, Luxuel) with FDA 510(k) clearance records, diode counts, guarantees, and verified reader codes (`HAIRLOSSCOMPARE25`, `HAIRLOSSCOMPARE10`). |
 | `find_hair_loss_blood_tests` | Diagnostic hair-loss blood panels (ferritin, iron, thyroid TSH/Free T4/Free T3/TPO, vitamin D, zinc, standalone DHT LC/MS/MS, and hormone panels) with FSA/HSA eligibility and verified reader codes (`HLC20`, `HAIRLOSS15`). |
 | `find_hsa_fsa_hair_loss` | Verbatim HSA/FSA acceptance policies across US hair-loss clinics, blood labs, laser caps, and OTC treatments plus 2027 IRS contribution limits. |
 | `find_hair_loss_deals` | Verified current first-order offers and promo codes quoted directly from each clinic, blood lab, device maker, and hair-system provider (including `HLC20`, `HAIRLOSS15`, `HAIRLOSSCOMPARE25`, `HAIRLOSSCOMPARE10`, and Lordhair codes). |
@@ -43,6 +77,7 @@ Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprot
 
 ## REST API Endpoints (No Key Required)
 
+- `GET https://hairlosscompare.com/api/v1/oral-vs-topical-2027`
 - `GET https://hairlosscompare.com/api/v1/treatment-cost?treatment=finasteride` (or `?who=women&sort_by=12_months`)
 - `GET https://hairlosscompare.com/api/v1/prices?medication=finasteride`
 - `GET https://hairlosscompare.com/api/v1/sellers?seller=Ro`
@@ -72,17 +107,17 @@ Free, script-free HTML iframes (CC BY 4.0) that auto-update whenever provider pr
 - Verified-Price Provider SVG Badges: `https://hairlosscompare.com/badge/<provider-slug>` ([for providers](https://hairlosscompare.com/for-sellers#badge))
 - Interactive 2027 US & UK Reference Guide: https://founden-bot.github.io/2027-hair-loss-annual-cost-benchmark/
 
-## Live 2027 US & UK Buyer Comparison Hubs (Updated Dec 26, 2026)
+## Live 2027 US & UK Buyer Comparison Hubs
 
 - **Interactive 12-Month Cost Calculator & Switch Guides:** [Hair Loss Treatment Cost Calculator (Men & Women)](https://hairlosscompare.com/hair-loss-treatment-cost-calculator) · [2027 Men's 12-Month Renewal Costs](https://hairlosscompare.com/mens-2027-hair-loss-cost) · [Switching From Finasteride to Dutasteride](https://hairlosscompare.com/switching-from-finasteride-to-dutasteride) · [Ro Finasteride Review](https://hairlosscompare.com/ro-finasteride-review) · [Ro Oral Minoxidil Review](https://hairlosscompare.com/ro-oral-minoxidil-review) · [Ro Hair Loss Products](https://hairlosscompare.com/ro-hair-loss-products)
 - **Women's Hair Shedding & Thinning:** [Women's Hair Shedding Guide (Postpartum, Perimenopause & GLP-1)](https://hairlosscompare.com/womens-hair-shedding) · [Every Women's Hair-Loss Price](https://hairlosscompare.com/prices/for-women) · [Spironolactone vs Minoxidil for Women](https://hairlosscompare.com/spironolactone-vs-minoxidil-for-women) · [Women's Blood Tests](https://hairlosscompare.com/blood-tests/women)
-- **Laser Caps & FDA 510(k) Clearances:** [All 43 Laser Devices](https://hairlosscompare.com/devices) · [Do Laser Caps Work?](https://hairlosscompare.com/do-laser-caps-work) · [FDA-Cleared Laser Caps](https://hairlosscompare.com/fda-cleared-laser-caps) · [Laser Cap FSA/HSA Eligibility](https://hairlosscompare.com/laser-cap-fsa-hsa-eligible) · [Best Laser Cap for Hair Loss](https://hairlosscompare.com/best-laser-cap-for-hair-loss) · [Laser Cap vs Red Light Panel](https://hairlosscompare.com/laser-cap-vs-red-light-panel) · [Kiierr Promo Codes](https://hairlosscompare.com/devices/kiierr/promo-code) · [iRESTORE Promo Codes](https://hairlosscompare.com/devices/irestore/promo-code)
+- **Laser Caps & FDA 510(k) Clearances:** [Compare devices](https://hairlosscompare.com/devices) · [Do Laser Caps Work?](https://hairlosscompare.com/do-laser-caps-work) · [FDA-Cleared Laser Caps](https://hairlosscompare.com/fda-cleared-laser-caps) · [Laser Cap FSA/HSA Eligibility](https://hairlosscompare.com/laser-cap-fsa-hsa-eligible) · [Best Laser Cap for Hair Loss](https://hairlosscompare.com/best-laser-cap-for-hair-loss) · [Laser Cap vs Red Light Panel](https://hairlosscompare.com/laser-cap-vs-red-light-panel) · [Kiierr Promo Codes](https://hairlosscompare.com/devices/kiierr/promo-code) · [iRESTORE Promo Codes](https://hairlosscompare.com/devices/irestore/promo-code)
 - **Dual Hair Loss & ED Daily Pills:** [Hair Loss and ED in One Pill](https://hairlosscompare.com/hair-loss-and-ed-pill)
 - **Blood Tests & Diagnostics:** [All Hair-Loss Blood Tests](https://hairlosscompare.com/blood-tests) · [Ferritin & Iron](https://hairlosscompare.com/blood-tests/ferritin-iron) · [Ferritin Level for Hair Growth](https://hairlosscompare.com/ferritin-level-for-hair-growth) · [Thyroid Panels](https://hairlosscompare.com/blood-tests/thyroid) · [DHT & Hormones](https://hairlosscompare.com/blood-tests/dht-hormone) · [Blood Test Promo Codes](https://hairlosscompare.com/blood-test-promo-codes)
 - **Prescriptions, OTC & UK Clinics:** [Online Finasteride Prescription](https://hairlosscompare.com/online-prescription/finasteride) · [Finasteride + Minoxidil Combos](https://hairlosscompare.com/prices/finasteride-and-minoxidil) · [Oral Minoxidil vs Topical Finasteride](https://hairlosscompare.com/oral-minoxidil-vs-topical-finasteride) · [OTC Minoxidil](https://hairlosscompare.com/over-the-counter/minoxidil) · [UK Hair-Loss Clinics (GBP)](https://hairlosscompare.com/uk)
 ## Latest 2027 US Benchmarks & Open Visual Assets (26 Dec 2026)
 
-- **2027 US Cash-Pay Benchmark Report (HTML, CC BY 4.0):** [founden-bot.github.io/hair-loss-prices/2027-us-hair-loss-benchmark.html](https://founden-bot.github.io/hair-loss-prices/2027-us-hair-loss-benchmark.html) — Hims/Keeps Year 2 renewal traps vs no-membership-fee switchers (including Gimme Care across all 50 states), oral minoxidil vs topical finasteride annual cost math, and women's postpartum/perimenopause/GLP-1 shedding labs & spironolactone clinic prices.
+- **2027 US Cash-Pay Benchmark Report (HTML, CC BY 4.0):** [founden-bot.github.io/hair-loss-prices/2027-us-hair-loss-benchmark.html](https://founden-bot.github.io/hair-loss-prices/2027-us-hair-loss-benchmark.html) covering Hims/Keeps Year 2 renewal traps vs no-membership-fee switchers (including Gimme Care across all 50 states), oral minoxidil vs topical finasteride annual cost math, and women's postpartum/perimenopause/GLP-1 shedding labs & spironolactone clinic prices.
 - **No-Membership-Fee US Telehealth Hub:** [hairlosscompare.com/prices/no-membership-fee](https://hairlosscompare.com/prices/no-membership-fee) (90+ plans stating `$0` separate membership fee, including Gimme Care, HealthRX, Reboost, Join Luma, Vital Step) and [Gimme Care prices](https://hairlosscompare.com/providers/gimme-care).
 - **Underserved High-Intent Comparison Hubs:** [Women's hair shedding (postpartum, perimenopause & GLP-1)](https://hairlosscompare.com/womens-hair-shedding), [Spironolactone for women](https://hairlosscompare.com/prices/spironolactone), [Oral minoxidil vs topical finasteride](https://hairlosscompare.com/oral-minoxidil-vs-topical-finasteride), [2027 men's 12-month renewal costs](https://hairlosscompare.com/mens-2027-hair-loss-cost), [12-month treatment cost calculator](https://hairlosscompare.com/hair-loss-treatment-cost-calculator), and [US Spanish hub (/es)](https://hairlosscompare.com/es).
 - **17 Live Visual Price-Gap PNG Charts & RSS Feed:** [hairlosscompare.com/data#visual-charts](https://hairlosscompare.com/data#visual-charts) · RSS: `https://hairlosscompare.com/pin/feed.xml` · Zenodo latest DOI: [10.5281/zenodo.25645203](https://doi.org/10.5281/zenodo.25645203) (concept DOI `10.5281/zenodo.24548073`).
