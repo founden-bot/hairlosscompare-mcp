@@ -1,9 +1,9 @@
-# HairLossCompare MCP Server (v1.12.0)
+# HairLossCompare MCP Server (v1.13.0)
 
 Hosted, read-only remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and open JSON API for verified 2027 US and UK hair-loss treatment cash prices, maintained by [HairLossCompare.com](https://hairlosscompare.com).
 
 - **Remote MCP Endpoint:** `https://hairlosscompare.com/api/mcp` (Streamable HTTP, no API key or authentication required)
-- **Official MCP Registry ID:** `com.hairlosscompare/hair-loss-prices` (`v1.12.0`)
+- **Official MCP Registry ID:** `com.hairlosscompare/hair-loss-prices` (`v1.13.0`)
 - **SEP-1649 Server Card:** `https://hairlosscompare.com/.well-known/mcp/server-card.json`
 - **OpenAPI 3.1 Spec:** `https://hairlosscompare.com/openapi.json`
 - **AI Discovery Index:** `https://hairlosscompare.com/llms.txt` and `https://hairlosscompare.com/llms-full.txt`
